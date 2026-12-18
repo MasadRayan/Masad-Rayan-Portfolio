@@ -3,7 +3,7 @@
   "id": 1,
   "title": "CareerForge BD",
   "subtitle": "Career Platform",
-  "image": "/projects/careerforgebd/careerforgeFull.webp",
+  "image": "/projects/careerforgebd/preview.webp",
   "images": [
     "/projects/careerforgebd/1.webp",
     "/projects/careerforgebd/2.webp",
@@ -75,7 +75,7 @@
     "id": 2,
     "title": "FixIt Now",
     "subtitle": "Home Services Booking Platform",
-    "image": "/projects/fixitnow/fixitnowFull.webp",
+    "image": "/projects/fixitnow/preview.webp",
     "images": [
       "/projects/fixitnow/1.webp",
       "/projects/fixitnow/2.webp",
@@ -137,7 +137,7 @@
     "id": 3,
     "title": "BuyNest",
     "subtitle": "E-Commerce Platform",
-    "image": "/projects/project-1/buynestFull.webp",
+    "image": "/projects/project-1/preview.webp",
     "images": [
       "/projects/project-1/project-5-image-1.webp",
       "/projects/project-1/project-5-image-2.webp",
@@ -190,7 +190,7 @@
     "id": 4,
     "title": "Skill Nova",
     "subtitle": "E-Learning Platform",
-    "image": "/projects/project1Full.webp",
+    "image": "/projects/project-2/preview.webp",
     "images": [
       "/projects/project-2/project1.webp",
       "/projects/project-2/project-2-image-2.webp",

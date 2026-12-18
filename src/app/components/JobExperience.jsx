@@ -158,7 +158,7 @@ const ExperienceCard = ({ experience, isLast, alignRight }) => {
 
 const JobExperience = () => {
   return (
-    <section id="experience" className="mb-10 mt-0 md:mt-20">
+    <section id="experience" className="cv-auto mb-10 mt-0 md:mt-20">
       <div className="text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#FF5005]">
           Career

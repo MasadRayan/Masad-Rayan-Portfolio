@@ -1,5 +1,4 @@
 "use client";
-import GlassmorphismProfileCard from '@/components/GlassmorphismProfileCard';
 import Image from 'next/image';
 import React from 'react';
 import { Typewriter } from 'react-simple-typewriter';

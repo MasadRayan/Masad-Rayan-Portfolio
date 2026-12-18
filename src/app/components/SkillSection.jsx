@@ -1,7 +1,6 @@
-"use client";
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { LayoutGrid, Server, Database, Wrench } from "lucide-react";
-import { cn } from "@/lib/utils";
+import RevealOnScroll from "@/components/RevealOnScroll";
 
 const CATEGORY_ORDER = ["Frontend", "Backend", "Database", "Tools"];
 
@@ -33,36 +32,11 @@ const ASSIGN = {
 
 const SkillPanel = ({ category, skills, index }) => {
   const { icon: Icon, accent, tint } = CATEGORY_CONFIG[category];
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${index * 100}ms` }}
-      className={cn(
-        "flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-950/90 p-6 shadow-md",
-        "transition-all duration-700 ease-out",
-        visible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-8 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none"
-      )}
+    <RevealOnScroll
+      delayMs={index * 100}
+      className="flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-950/90 p-6 shadow-md"
     >
       <span
         aria-hidden
@@ -106,7 +80,7 @@ const SkillPanel = ({ category, skills, index }) => {
           </li>
         ))}
       </ul>
-    </div>
+    </RevealOnScroll>
   );
 };
 
@@ -341,7 +315,7 @@ const SkillSection = () => {
   }));
 
   return (
-    <section id="skills" className="mt-30 mb-10 px-4 md:mt-30 xl:mb-40">
+    <section id="skills" className="cv-auto mt-30 mb-10 px-4 md:mt-30 xl:mb-40">
       <h1 className="text-center mb-10">
         <span className="text-5xl md:text-5xl font-bold bg-linear-to-r from-[#FF5005] via-[#FF5005] to-[#F7C948] bg-clip-text text-transparent">
           Skills & Technologies
