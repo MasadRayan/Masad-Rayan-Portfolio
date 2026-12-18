@@ -26,7 +26,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="cv-auto relative z-10 w-full bg-neutral-950/90 mt-20 border-t border-neutral-800">
+    <footer className="relative z-10 w-full bg-neutral-950/90 mt-20 border-t border-neutral-800">
       <div className="max-w-7xl mx-auto px-6 md:px-20 py-12">
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">

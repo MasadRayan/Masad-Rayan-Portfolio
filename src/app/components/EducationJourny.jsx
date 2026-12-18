@@ -39,7 +39,7 @@ const data = [
 
 const EducationJourney = () => {
     return (
-        <section id='education' className='cv-auto w-full mt-20 md:mt-20 px-6 md:px-20'>
+        <section id='education' className='w-full mt-20 md:mt-20 px-6 md:px-20'>
             <div className='max-w-7xl mx-auto'>
                 {/* Header */}
                 <div className='text-center mb-10'>

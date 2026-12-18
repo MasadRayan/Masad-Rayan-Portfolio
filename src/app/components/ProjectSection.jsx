@@ -47,7 +47,7 @@ const ProjectSection = () => {
                     alt={`${project.title} thumbnail`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full min-h-[400px] object-cover object-top transition-[transform,opacity] duration-3000 ease-linear group-hover/card:-translate-y-[calc(100%-240px)] group-hover/card:shadow-xl"
+                    className="w-full min-h-[400px] object-cover object-top transition-transform duration-3000 ease-linear group-hover/card:-translate-y-[calc(100%-240px)] group-hover/card:shadow-xl"
                   />
                 </CardItem>
 

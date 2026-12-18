@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const CareerObjective = () => {
   return (
-    <section id="aboutMe" className="cv-auto px-4 mb-24 mt-30 lg:mt-0">
+    <section id="aboutMe" className="px-4 mb-24 mt-30 lg:mt-0">
       {/* Section Title */}
       <div className="text-center mb-10">
         <span className="text-5xl font-bold bg-linear-to-r from-[#FF5005] via-[#FF5005] to-[#F7C948] bg-clip-text text-transparent">
