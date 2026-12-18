@@ -20,6 +20,8 @@
   ],
   "description": "AI-powered career platform featuring ATS CV scoring, skill-gap roadmaps, AI mock interviews, and certification exams—backed by role-based dashboards and Stripe subscriptions.",
   "overview": "CareerForge BD is a comprehensive career development platform built to help job seekers in Bangladesh understand where they stand and what they need to improve to become career-ready. Users can upload their CV for AI-powered ATS analysis, get personalized skill gap reports, follow a tailored career roadmap with weekly tests, practice with AI mock interviews, and earn skill certificates. Administrators manage users, subscriptions, and platform content through a dedicated dashboard, while a secure Stripe-powered subscription system unlocks premium features.",
+  "problem": "Job seekers often submit generic CVs without knowing how ATS filters score them or which specific skills they lack for target roles. Existing tools scatter resume checks, learning plans, and interview practice across disconnected platforms.",
+  "solution": "Built a unified AI career platform with Node.js, Express 5, Prisma, and PostgreSQL that runs automated ATS CV analysis, generates weekly skill-gap roadmaps, and hosts AI mock interviews plus certification exams—secured with Firebase RBAC and Stripe/SSLCommerz subscriptions.",
   "highlights": [
     "AI-powered CV analysis with ATS scoring, keyword matching, and STAR-format rewrites",
     "Skill gap detection mapped against target job roles",
@@ -90,6 +92,8 @@
     ],
     "description": "On-demand home services marketplace for Dhaka connecting customers with verified technicians. Built with Next.js App Router, JWT role-guarded dashboards, live job lifecycle tracking, and Stripe Checkout.",
     "overview": "FixIt Now is a home services marketplace that connects customers with vetted, verified technicians for plumbing, electrics, AC repair and more across Dhaka. Customers can browse services by category, book a technician for a chosen time slot, pay securely through Stripe Checkout, and track their job through a live status timeline. Technicians manage their service offerings, weekly availability, and incoming bookings, while admins get a full command center to oversee users, categories, and every booking on the platform.",
+    "problem": "Booking trustworthy home repair technicians in Dhaka is fragmented across phone calls with no visibility into technician availability, transparent pricing, or live job progress.",
+    "solution": "Architected a full-stack marketplace with Next.js App Router, Server Actions, and Express.js featuring custom JWT httpOnly-cookie role guards for customers, technicians, and admins—combining slot-based booking, Stripe Checkout with status polling, optimistic UI updates, and live job lifecycle tracking.",
     "highlights": [
       "Secure Stripe Checkout payments with automatic status polling and confirmation",
       "Role-based dashboards for customers, technicians, and administrators",
@@ -149,6 +153,8 @@
     ],
     "description": "End-to-end MERN e-commerce platform with SSLCommerz checkout, automated PDF invoice generation, and a Gemini AI shopping assistant—paired with dedicated customer and admin dashboards for inventory and order management.",
     "overview": "BuyNest is a modern e-commerce platform designed to provide customers with a secure, fast, and user-friendly online shopping experience. The platform enables users to browse products, manage shopping carts, complete secure SSLCommerz payments, and download PDF invoices. Administrators have dedicated dashboards for managing products, users, and orders, while an AI-powered Gemini chatbot enhances customer support and engagement.",
+    "problem": "Small e-commerce stores often struggle with manual order tracking, lack of instant customer support during product discovery, and fragmented checkout and invoicing workflows.",
+    "solution": "Developed a MERN e-commerce platform integrating SSLCommerz payments, automated PDF invoice generation, and a Gemini AI shopping assistant—paired with role-separated customer and admin dashboards for inventory, order, and user management.",
     "highlights": [
       "Secure checkout with SSLCommerz payment integration",
       "Role-based dashboards for customers and administrators",
@@ -202,6 +208,8 @@
     ],
     "description": "MERN learning management system with dedicated student, instructor, and admin portals—supporting Stripe enrollment, PDF receipts, assignment submissions, and live progress tracking.",
     "overview": "Skill Nova is a full-featured LMS built to connect students and instructors in one streamlined space. Students can explore available courses, enroll with a click, pay via Stripe, and download their payment receipt. They submit assignments and track their learning progress in real time. Instructors get tools to publish courses and manage submissions, while admins oversee the platform through a dedicated control panel.",
+    "problem": "Independent instructors and learners need a streamlined LMS that handles paid course enrollment, assignment review, and student progress tracking without heavy enterprise setup.",
+    "solution": "Engineered a role-based MERN learning platform with dedicated student, instructor, and admin portals—combining Stripe payment enrollment with downloadable PDF receipts, real-time course publishing, assignment submissions, and live progress tracking.",
     "highlights": [
       "Real-time course management for instructors",
       "Secured Payment integration for course enrollment with stripe",

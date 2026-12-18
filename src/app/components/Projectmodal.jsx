@@ -4,41 +4,28 @@ import React, { useEffect, useRef, useState } from "react";
 import ImageWithSkeleton from "@/components/ImageWithSkeleton";
 import { FaExternalLinkAlt, FaGithub, FaTimes } from "react-icons/fa";
 
-const ProjectDetails = ({ selectedProject }) => {
-  const { overview, problem, solution, duration, team, role } =
-    selectedProject;
+const ProjectOverview = ({ selectedProject }) => {
+  const { overview, duration, team, role } = selectedProject;
 
   return (
-    <div className="space-y-6">
+    <div className="flex h-full flex-col justify-between gap-6">
       {overview && (
         <div>
           <h3 className="mb-2 text-lg font-semibold text-white">Overview</h3>
-          <p className="text-neutral-300 leading-relaxed">{overview}</p>
-        </div>
-      )}
-
-      {problem && (
-        <div>
-          <h3 className="mb-2 text-lg font-semibold text-white">Problem</h3>
-          <p className="text-neutral-300 leading-relaxed">{problem}</p>
-        </div>
-      )}
-
-      {solution && (
-        <div>
-          <h3 className="mb-2 text-lg font-semibold text-white">Solution</h3>
-          <p className="text-neutral-300 leading-relaxed">{solution}</p>
+          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+            {overview}
+          </p>
         </div>
       )}
 
       {(duration || team || role) && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {duration && (
             <div className="rounded-xl border border-white/10 bg-white/5 p-4">
               <p className="text-xs uppercase tracking-wide text-neutral-400">
                 Duration
               </p>
-              <p className="mt-1 font-medium text-white">{duration}</p>
+              <p className="mt-1 text-sm font-medium text-white">{duration}</p>
             </div>
           )}
           {team && (
@@ -46,7 +33,7 @@ const ProjectDetails = ({ selectedProject }) => {
               <p className="text-xs uppercase tracking-wide text-neutral-400">
                 Team
               </p>
-              <p className="mt-1 font-medium text-white">{team}</p>
+              <p className="mt-1 text-sm font-medium text-white">{team}</p>
             </div>
           )}
           {role && (
@@ -54,7 +41,7 @@ const ProjectDetails = ({ selectedProject }) => {
               <p className="text-xs uppercase tracking-wide text-neutral-400">
                 Role
               </p>
-              <p className="mt-1 font-medium text-white">{role}</p>
+              <p className="mt-1 text-sm font-medium text-white">{role}</p>
             </div>
           )}
         </div>
@@ -230,17 +217,52 @@ const ProjectModal = ({ selectedProject, onClose }) => {
             ref={bodyRef}
             className="flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8"
           >
-            <div className="grid gap-8 lg:grid-cols-4">
-              <div className="lg:col-span-2">
+            {/* Row 1: Image Carousel + Overview & Metadata (balanced heights) */}
+            <div className="grid gap-8 lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-6">
                 <ProjectImageSwiper selectedProject={selectedProject} />
               </div>
 
-              <div className="lg:col-span-2">
-                <ProjectDetails selectedProject={selectedProject} />
+              <div className="lg:col-span-6">
+                <ProjectOverview selectedProject={selectedProject} />
               </div>
             </div>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {/* Row 2: Problem & Solution Case Study */}
+            {(selectedProject.problem || selectedProject.solution) && (
+              <div className="mt-8 grid gap-6 lg:grid-cols-2">
+                {selectedProject.problem && (
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <div className="mb-3 flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-[#FF5005]" />
+                      <h3 className="text-lg font-semibold text-white">
+                        Problem
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                      {selectedProject.problem}
+                    </p>
+                  </div>
+                )}
+
+                {selectedProject.solution && (
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <div className="mb-3 flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      <h3 className="text-lg font-semibold text-white">
+                        Solution
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                      {selectedProject.solution}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Row 3: Key Features & Tech Stack */}
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <h3 className="mb-4 text-lg font-semibold text-white">
                   Key Features
