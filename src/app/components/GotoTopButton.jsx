@@ -9,14 +9,12 @@ const GotoTopButton = () => {
     // Show button when user scrolls down
     useEffect(() => {
         const toggleVisibility = () => {
-            if (window.scrollY > 200) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
+            const shouldShow = window.scrollY > 200;
+            setIsVisible((prev) => (prev === shouldShow ? prev : shouldShow));
         };
 
-        window.addEventListener("scroll", toggleVisibility);
+        toggleVisibility();
+        window.addEventListener("scroll", toggleVisibility, { passive: true });
 
         return () => window.removeEventListener("scroll", toggleVisibility);
     }, []);

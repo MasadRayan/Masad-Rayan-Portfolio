@@ -64,7 +64,7 @@ const Contact = () => {
                 <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12'>
                     {/* Left Side - Contact Info */}
                     <div className='lg:col-span-5 space-y-8'>
-                        <div className='bg-neutral-900/50 backdrop-blur-sm border border-neutral-800 rounded-xl p-8'>
+                        <div className='bg-neutral-900/90 border border-neutral-800 rounded-xl p-8'>
                             <h2 className='text-2xl font-bold text-white mb-6'>Let's Work Together!</h2>
                             <p className='text-neutral-400 mb-8'>
                                 Feel free to reach out through any of these channels. I'm always open to discussing new projects, creative ideas, or opportunities.
@@ -135,7 +135,7 @@ const Contact = () => {
 
                     {/* Right Side - Contact Form */}
                     <div className='lg:col-span-7'>
-                        <div className='bg-neutral-900/50 backdrop-blur-sm border border-neutral-800 rounded-xl p-8'>
+                        <div className='bg-neutral-900/90 border border-neutral-800 rounded-xl p-8'>
                             <h2 className='text-2xl font-bold text-white mb-6'>Send Me a Message</h2>
                             
                             <form ref={formRef} onSubmit={handleSubmit} className='space-y-6'>

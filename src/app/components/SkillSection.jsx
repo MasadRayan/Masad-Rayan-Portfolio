@@ -57,8 +57,8 @@ const SkillPanel = ({ category, skills, index }) => {
       ref={ref}
       style={{ transitionDelay: `${index * 100}ms` }}
       className={cn(
-        "flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg p-6 shadow-md",
-        "transition-all duration-700 ease-out will-change-transform",
+        "flex h-full flex-col rounded-2xl border border-white/10 bg-neutral-950/90 p-6 shadow-md",
+        "transition-all duration-700 ease-out",
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-8 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none"

@@ -23,57 +23,39 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    const sections = items.map((item) => document.querySelector(item.href));
+    const sections = items
+      .map((item, index) => ({ el: document.querySelector(item.href), index }))
+      .filter(({ el }) => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const indexByEl = new Map(sections.map(({ el, index }) => [el, index]));
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = sections.indexOf(entry.target);
-            if (index !== -1) setActiveIndex(index);
+            const index = indexByEl.get(entry.target);
+            if (index !== undefined) setActiveIndex(index);
           }
         });
       },
       {
         root: null,
-        threshold: 0.5, // default threshold
+        rootMargin: "-40% 0px -50% 0px",
+        threshold: 0,
       }
     );
 
-    sections.forEach((section) => {
-      if (!section) return;
-
-      let thresholdValue = 0.5; // default for small/medium section
-
-      if (section.id === "projects" && window.innerWidth >= 1536) {
-        thresholdValue = 1; 
-      }
-      if (section.id === "skills" && window.innerWidth >= 1536) {
-        thresholdValue = 1; 
-      }
-
-      // Observe with a section-specific threshold
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const index = sections.indexOf(entry.target);
-              if (index !== -1) setActiveIndex(index);
-            }
-          });
-        },
-        { threshold: thresholdValue }
-      );
-
-      sectionObserver.observe(section);
-    });
+    sections.forEach(({ el }) => observer.observe(el));
 
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
 
   return (
-    <div className="px-3 md:px-10 sticky top-0 z-100 bg-transparent backdrop-blur-md">
+    <div className="px-3 md:px-10 sticky top-0 z-100 bg-black/85 border-b border-white/10">
       <nav className="flex justify-between items-center py-5">
 
         <p onClick={handleGoToTop} className="text-xl font-bold font-funnel text-white cursor-pointer">
