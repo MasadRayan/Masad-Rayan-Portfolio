@@ -105,7 +105,13 @@ const Particles = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({ depth: false, alpha: true });
+    const renderer = new Renderer({
+      depth: false,
+      alpha: true,
+      antialias: false,
+      dpr: 1,
+      powerPreference: 'low-power'
+    });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);
@@ -119,7 +125,7 @@ const Particles = ({
       renderer.setSize(width, height);
       camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
     };
-    window.addEventListener('resize', resize, false);
+    window.addEventListener('resize', resize, { passive: true });
     resize();
 
     const handleMouseMove = e => {
@@ -176,13 +182,15 @@ const Particles = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
 
-    let animationFrameId;
+    let animationFrameId = null;
     let lastTime = performance.now();
+    let lastRenderTime = 0;
     let elapsed = 0;
+    const FRAME_INTERVAL = 1000 / 30; // 30fps cap for slow background drift
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const update = t => {
-      animationFrameId = requestAnimationFrame(update);
-      const delta = t - lastTime;
+    const renderFrame = (t) => {
+      const delta = Math.min(t - lastTime, 100);
       lastTime = t;
       elapsed += delta * speed;
 
@@ -199,20 +207,56 @@ const Particles = ({
       if (!disableRotation) {
         particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
         particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
-        particles.rotation.z += 0.01 * speed;
+        particles.rotation.z += 0.01 * speed * (delta / 16.67);
       }
 
       renderer.render({ scene: particles, camera });
     };
 
-    animationFrameId = requestAnimationFrame(update);
+    const update = (t) => {
+      animationFrameId = requestAnimationFrame(update);
+      if (t - lastRenderTime < FRAME_INTERVAL) return;
+      lastRenderTime = t;
+      renderFrame(t);
+    };
+
+    const start = () => {
+      if (prefersReducedMotion) {
+        renderer.render({ scene: particles, camera });
+        return;
+      }
+      if (animationFrameId === null) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(update);
+      }
+    };
+
+    const stop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        start();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    start();
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
       if (moveParticlesOnHover) {
         container.removeEventListener('mousemove', handleMouseMove);
       }
-      cancelAnimationFrame(animationFrameId);
+      stop();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
       }
