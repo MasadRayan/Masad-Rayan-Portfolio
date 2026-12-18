@@ -1,15 +1,17 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-function Skeleton({
-  className,
-  ...props
-}) {
+function Skeleton({ className, ...props }) {
   return (
     <div
       data-slot="skeleton"
-      className={cn("bg-accent animate-pulse rounded-md", className)}
-      {...props} />
+      aria-hidden="true"
+      className={cn(
+        "skeleton-shimmer relative overflow-hidden rounded-md bg-neutral-900 border border-white/5",
+        className
+      )}
+      {...props}
+    />
   );
 }
 
-export { Skeleton }
+export { Skeleton };

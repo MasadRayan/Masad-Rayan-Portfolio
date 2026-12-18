@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ImageWithSkeleton from "@/components/ImageWithSkeleton";
 import { FaExternalLinkAlt, FaGithub, FaTimes } from "react-icons/fa";
 
 const ProjectDetails = ({ selectedProject }) => {
@@ -102,7 +102,7 @@ const ProjectImageSwiper = ({ selectedProject }) => {
       >
         {slides.map((src, i) => (
           <div key={src} className="h-full w-full shrink-0 flex items-center justify-center">
-            <Image
+            <ImageWithSkeleton
               src={src}
               alt={`${selectedProject.title} screenshot ${i + 1}`}
               width={1000}

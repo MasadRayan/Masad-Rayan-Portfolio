@@ -26,7 +26,7 @@ const data = [
     },
     {
         review: "My school years at CDA Public School and College built the foundation of my academic journey. Alongside excelling in Science, I actively participated in sports and co-curricular activities, shaping both discipline and teamwork skills.",
-        logoPath: "/education/school.png",
+        logoPath: "/education/school.webp",
         title: "CDA Public School and College",
         date: "2017 - 2019",
         responsibilities: [

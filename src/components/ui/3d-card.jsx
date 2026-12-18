@@ -18,6 +18,7 @@ export const CardContainer = ({
   containerClassName,
 }) => {
   const containerRef = useRef(null);
+  const rafRef = useRef(null);
   const [isMouseEntered, setIsMouseEntered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -33,19 +34,33 @@ export const CardContainer = ({
 
     if (typeof mediaQuery.addEventListener === "function") {
       mediaQuery.addEventListener("change", updateMobileState);
-      return () => mediaQuery.removeEventListener("change", updateMobileState);
+      return () => {
+        mediaQuery.removeEventListener("change", updateMobileState);
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      };
     }
 
     mediaQuery.addListener(updateMobileState);
-    return () => mediaQuery.removeListener(updateMobileState);
+    return () => {
+      mediaQuery.removeListener(updateMobileState);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   const handleMouseMove = (e) => {
     if (isMobile || !containerRef.current) return;
-    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - left - width / 2) / 85;
-    const y = (e.clientY - top - height / 2) / 85;
-    containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current !== null) return;
+
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (!containerRef.current) return;
+      const { left, top, width, height } = containerRef.current.getBoundingClientRect();
+      const x = (clientX - left - width / 2) / 85;
+      const y = (clientY - top - height / 2) / 85;
+      containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
   };
 
   const handleMouseEnter = () => {
@@ -57,13 +72,17 @@ export const CardContainer = ({
   };
 
   const handleMouseLeave = () => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     if (!containerRef.current) return;
     setIsMouseEntered(false);
     containerRef.current.style.transform = `rotateY(0deg) rotateX(0deg)`;
   };
 
   return (
-    <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
+    <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered, isMobile]}>
       <div
         className={cn("w-full", containerClassName)}
         style={{
@@ -109,45 +128,21 @@ export const CardItem = ({
   ...rest
 }) => {
   const ref = useRef(null);
-  const [isMouseEntered] = useMouseEnter();
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMouseEntered, , isMobile] = useMouseEnter();
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
-    const updateMobileState = () => setIsMobile(mediaQuery.matches);
-
-    updateMobileState();
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", updateMobileState);
-      return () => mediaQuery.removeEventListener("change", updateMobileState);
-    }
-
-    mediaQuery.addListener(updateMobileState);
-    return () => mediaQuery.removeListener(updateMobileState);
-  }, []);
-
-  useEffect(() => {
-    handleAnimations();
-  }, [isMouseEntered, isMobile, translateX, translateY, translateZ, rotateX, rotateY, rotateZ]);
-
-  const handleAnimations = () => {
     if (!ref.current) return;
     if (isMouseEntered && !isMobile) {
       ref.current.style.transform = `translateX(${translateX}px) translateY(${translateY}px) translateZ(${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
     } else {
       ref.current.style.transform = `translateX(0px) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)`;
     }
-  };
+  }, [isMouseEntered, isMobile, translateX, translateY, translateZ, rotateX, rotateY, rotateZ]);
 
   return (
     <Tag
       ref={ref}
-      className={cn("w-fit transition duration-200 ease-linear will-change-transform", className)}
+      className={cn("w-fit transition duration-200 ease-linear", className)}
       {...rest}>
       {children}
     </Tag>

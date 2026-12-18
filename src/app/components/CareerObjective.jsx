@@ -65,8 +65,8 @@ const CareerObjective = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 ">
             <div
               className={cn(
-                "p-6 rounded-2xl border border-[#1B3C53]",
-                "bg-[#5C4F4A] hover:border-[#4A70A9] transition",
+                "p-6 rounded-2xl border border-white/10",
+                "bg-neutral-900/80 hover:border-[#FF5005]/50 transition-colors",
               )}
             >
               <Code2 className="text-orange-400 mb-3" />
@@ -80,8 +80,8 @@ const CareerObjective = () => {
 
             <div
               className={cn(
-                "p-6 rounded-2xl border border-[#1B3C53]",
-                "bg-[#5C4F4A] hover:border-[#4A70A9] transition",
+                "p-6 rounded-2xl border border-white/10",
+                "bg-neutral-900/80 hover:border-[#FF5005]/50 transition-colors",
               )}
             >
               <Lightbulb className="text-orange-400 mb-3" />
@@ -95,8 +95,8 @@ const CareerObjective = () => {
 
             <div
               className={cn(
-                "p-6 rounded-2xl border border-[#1B3C53]",
-                "bg-[#5C4F4A] hover:border-[#4A70A9] transition",
+                "p-6 rounded-2xl border border-white/10",
+                "bg-neutral-900/80 hover:border-[#FF5005]/50 transition-colors",
               )}
             >
               <BookOpen className="text-orange-400 mb-3" />

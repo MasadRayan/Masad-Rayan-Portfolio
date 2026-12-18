@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
-import Image from "next/image";
+import ImageWithSkeleton from "@/components/ImageWithSkeleton";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import projects from "@/data/projects.json";
 import ProjectModal from "./Projectmodal";
@@ -40,14 +40,14 @@ const ProjectSection = () => {
                   translateZ="30"
                   className="w-full mt-4 overflow-hidden rounded-xl h-60"
                 >
-                  <Image
+                  <ImageWithSkeleton
                     src={project.image}
                     height={1800}
                     width={640}
                     alt={`${project.title} thumbnail`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full min-h-[400px] object-cover object-top transition-transform duration-3000 ease-linear group-hover/card:-translate-y-[calc(100%-240px)] group-hover/card:shadow-xl"
+                    className="w-full min-h-[400px] object-cover object-top transition-[transform,opacity] duration-3000 ease-linear group-hover/card:-translate-y-[calc(100%-240px)] group-hover/card:shadow-xl"
                   />
                 </CardItem>
 

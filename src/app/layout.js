@@ -12,7 +12,7 @@ export const metadata = {
   title: "Masad Rayan ",
   description: "Portfolio of Masad Rayan, a passionate MERN Stack & Full Stack Developer specializing in modern web solutions.",
   icons: {
-    icon: '/logo.ico',
+    icon: '/favicon.png',
   }
 }
 

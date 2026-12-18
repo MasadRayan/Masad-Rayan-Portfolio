@@ -18,7 +18,7 @@ body {
 
 
 .funnel-display {
-  font-family: "Funnel Display", sans-serif;
+  font-family: var(--font-funnel), sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
 }
@@ -90,5 +90,34 @@ dialog.project-dialog[open] {
 @media (prefers-reduced-motion: reduce) {
   dialog.project-dialog[open] {
     animation: none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
   }
 }
