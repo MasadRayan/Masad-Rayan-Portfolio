@@ -66,3 +66,29 @@ body {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
 }
+
+dialog.project-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+dialog.project-dialog[open] {
+  animation: dialog-in 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.project-dialog[open] {
+    animation: none;
+  }
+}

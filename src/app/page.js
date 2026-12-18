@@ -58,8 +58,8 @@ export default function Home() {
             <ProjectSection></ProjectSection>
             <EducationJourney></EducationJourney>
             <Contact></Contact>
-            <Footer></Footer>
           </div>
+          <Footer></Footer>
           <GotoTopButton></GotoTopButton>
         </div>
       </div>
